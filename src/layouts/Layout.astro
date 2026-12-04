@@ -1,23 +1,41 @@
+---
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+---
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Titulo</title>
+		<ClientRouter />
 	</head>
-	<body>
-		<slot />
+	<body class="bg-black text-white grid place-content-center p-20">
+		<div class="container">
+			<slot />
+		</div>
 	</body>
 </html>
 
 <style>
-	html,
+	@reference "../styles/global.css";
+
+	html{
+		font-family: system-ui, sans-serif;
+		background: black;
+		color: white;
+	}
+
 	body {
+		@apply grid place-content-center p-20;
 		margin: 0;
 		width: 100%;
 		height: 100%;
+	}
+
+	body > div {
+		@apply container;
 	}
 </style>
